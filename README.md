@@ -1,43 +1,36 @@
-# 交互更新 RM+ の収束率 ｜ Alternating Regret Matching+
+# Sharp Convergence Exponents for Alternating Regret Matching+
 
-**未査読プレプリント 2 本 · 公開版 v0.1**
+**Masaki Kitsugi** · Preprint · Draft 5 · Release v0.2 · [日本語](README.ja.md)
 
-木次大樹（Masaki Kitsugi）
+[Read the paper (English PDF)](v5/paper-en.pdf) · [Explore the Lean 4 proofs](lean-2x2/README.md) · [Reproduce the experiments](v5/README.md) · [日本語 PDF](v5/paper.pdf)
 
-2×2 の論文には Lean 4 による部分形式化がある。3×3 の論文は計算機援用証明案で、Lean 4 による完全形式化を進めている。**いずれも人間の第三者による査読と主定理全体の形式証明は完了していない。**
+Does alternating the players' updates guarantee that the duality gap of their average strategies decays as $O(1/T)$ in every fixed two-player zero-sum matrix game? A single two-action game rules this out.
 
-*Two unreviewed preprints. The first includes partial Lean 4 proofs. The second presents a computer-assisted proof candidate, with Lean formalization in progress. Neither main result has been fully formalized or independently peer reviewed by human experts.*
+| Row payoff | Left | Right |
+| --- | ---: | ---: |
+| Up | 9/16 | −3/16 |
+| Down | −3/16 | 1/16 |
 
-| 論文 | PDF | 検算資料 |
-|---|---|---|
-| 交互更新 RM+ の鋭い収束指数（第5稿） | [日本語・21ページ](v5/paper.pdf) / [English · 20 pages](v5/paper-en.pdf) | [数値実験と Lean 4](v5/README.md) |
-| 交互更新 RM+ の平方根下界を達成する 3 行 3 列ゲーム | [日本語・付録込み24ページ](three-ja/paper.pdf) / [付録のみ・13ページ](three-ja/appendix.pdf) | [再現手順](three-ja/README.md) / [証明とコードの対応](three-ja/verify/README.md) |
+Both players start with zero regrets. The row player updates first and the column player immediately uses the new row strategy. We average both strategies as recorded at the start of each round.
 
-## 研究の問い
+In this game, multiplying the duality gap by $T^{3/4}$ gives a positive limit $C$ for uniform averaging and $2C/5$ for linear averaging. Weighting later rounds more heavily improves the leading constant but leaves the exponent unchanged. See [Corollary 1 in Lean](lean-2x2/src/TwoProof.lean#L77-L79).
 
-有限2人ゼロ和行列ゲームで、両者が後悔をゼロから始め、行プレイヤー、列プレイヤーの順に通常の RM+ を更新する。各ラウンドの行更新前に両者の戦略を記録し、一様重みまたは時刻に比例する重みで平均する。この平均戦略の双対ギャップ $G_T$ は、行動数によってどのくらい速く減るのか。
+Across **all fixed 2 × 2 games**, the sharp exponent is $5/7$. Each fixed game satisfies $G_T=o(T^{-5/7})$. For every strictly larger exponent, there is a fixed rational game that violates the proposed bound for **both** averaging rules. The counterexample may depend on the exponent.
 
-- **2×2**　各固定ゲームについて $G_T=o_A(T^{-5/7})$ を示し、指数をどれだけ大きくしてもその保証を破る固定有理行列が存在すると論じる。均衡確率が両者とも $1/4$ の例では、両平均で $G_T$ がそれぞれ正の定数倍の $T^{-3/4}$ に漸近する。ゲームごとに定数を許した主張である。
-- **3×3**　行列 `A = [[6, 7, -13], [-6, 13, -7], [0, -4, 4]]` について、両平均で $G_T=\Theta(T^{-1/2})$ になるという証明案を提示する。有限区間の包囲から始め、振動が一周ごとに所定の領域に戻ることを、解析と区間計算を組み合わせて扱う。
+## Formal verification
 
-公開版番号 v0.1 と第1論文の稿番号は別である。第1論文の高次元に関する記述は第5稿執筆時のもので、同論文に載せた3×3の数値実験は第2論文の証明には使わない。
+The Lean 4 proofs cover the mathematical conclusions of Theorems 1–4 and Corollaries 1–3. The [proof guide](lean-2x2/README.md) maps each result to its Lean declarations and explains how to check them from source.
 
-## 再現
+The two PDFs are unchanged from [v0.1](https://github.com/CLOViZ-inc/alternating-rm-plus/releases/tag/v0.1). Their discussion of partial formalization describes the state at the time of writing. **v0.2 adds the subsequent proofs.** See the [reading notes for draft 5](v5/README.md#reading-notes-for-draft-5) for details on the abstract, Corollary 2 and the verification scope. Some use different arguments from the paper. Lean checks the formal statements. Whether those statements express the intended mathematics remains a question for human review. The paper has not been peer reviewed.
 
-書き込み可能な親ディレクトリに展開し、リポジトリのルートで次のコマンドを実行する。出力先には未使用の名前を指定する。macOS arm64 で Apple clang 21、Python 3.15、GMP 6.3 を使用した。Python の最適化は無効にし、GMP のインストール先が /opt/homebrew と異なる場合は GMP_PREFIX を指定する。実行はローカルで完結する。
+## Related preprint
 
-~~~sh
-shasum -a 256 -c SHA256SUMS
-(cd v5 && sh reproduce.sh ../../run-2x2 && \
-  cmp trajectories.csv ../../run-2x2/trajectories.csv && \
-  cmp three.csv ../../run-2x2/three.csv)
-(cd three-ja && sh reproduce.sh ../../run-3x3)
-~~~
+[A 3 × 3 game attaining the square-root lower bound](three-ja/paper.pdf) · [Appendix](three-ja/appendix.pdf) · [Reproduction guide](three-ja/README.md) (Japanese)
 
-- 2×2 の数値実験には C11 と Python 3 標準ライブラリを用いる。別途 Lean 4.19.0 と mathlib v4.19.0 で [5ファイルを検査できる](v5/README.md)。実軌道の構成や有限時刻の評価を含むが、解析的な成長条件の導出などが未形式化である。
-- 3×3 の検査には C++17、GMP と GMP C++、Python 3 標準ライブラリを用いる。初期包囲、有限区間、小刻み領域、両平均の評価に加え、誤入力を検出する試験を含む。人が追う解析は本文と付録にある。進行中の3×3の Lean コードは含めていない。
-- 参照値とのバイト比較は実験環境に依存する。浮動小数点表現、コンパイラの丸めや診断文が違うと不一致が生じ得る。各論文の検算資料に前提と対象範囲を記載した。
+This separate preprint presents a computer-assisted argument for a specific 3 × 3 game with $G_T=\Theta(T^{-1/2})$. The Lean proofs above do **not** certify that result. The higher-dimensional construction in Theorem 4 of the first paper addresses a different bound.
 
-## AI の利用
+## Research materials
 
-研究の過程で、証明案の検討、反例探索、検算コードと部分形式化の作成、原稿の執筆・英訳・点検に生成 AI を利用した。AI による点検は人間による査読に含めていない。
+- [Release downloads](https://github.com/CLOViZ-inc/alternating-rm-plus/releases/tag/v0.2) include both language editions of the first paper, the Lean source bundle and checksums.
+- [SHA256SUMS](SHA256SUMS) covers the tracked files other than the manifest itself. Run `shasum -a 256 -c SHA256SUMS` from the repository root.
+- Generative AI assisted with proof development, counterexample searches, verification code, formalization, writing, translation and checks. AI-assisted checks do not constitute peer review.

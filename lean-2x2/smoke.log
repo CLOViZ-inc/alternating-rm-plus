@@ -1,0 +1,24 @@
+PASS: direct Orbit.gap, constant weights, fixed matrix, no analytic input
+REJECTED: linear weight (type mismatch)
+REJECTED: changed matrix (type mismatch)
+PASS: all real games, exponent 5/7, both explicit weights
+PASS: one rational game per epsilon for both weights, divergence to infinity
+PASS: explicit matrix, exponent 3/4, common C > 0 and exact ratio 2/5
+PASS: explicit normal hypotheses, exponents and factors, no additional analytic hypotheses
+REJECTED: changed exponent (type mismatch)
+REJECTED: changed linear constant (type mismatch)
+PASS: cardinality 2m, rational payoffs, unique full support, one game for both weights
+PASS: nonempty open matrix set, eventual exact equilibrium and linear O(T^-2) outside the strict interior case
+PASS: blind CFR+, row and column shifts, arbitrary fixed delay and explicit coefficient
+REJECTED: using even-dimensional proof for odd cardinality (type mismatch)
+PASS: theorem 4, cardinality n >= 3, fully mixed unique saddle and both weights on a single rational matrix
+PASS: one-versus-many construction for every n >= 2; explicit uniform and linear weights
+PASS: specialization to dimension three
+PASS: column convergence and positive coefficient with multiplicity m, no entrance or convergence hypothesis
+REJECTED: changed cardinality in theorem 4 (type mismatch)
+REJECTED: changed exponent in theorem 4 (type mismatch)
+REJECTED: changed column multiplicity (type mismatch)
+REJECTED: Use ordinary Python without optimization
+REJECTED: Digest mismatch: Check.lean
+REJECTED: Check unexpected declaration or tactic
+PASS: 13 exact type checks and 11 negative controls
