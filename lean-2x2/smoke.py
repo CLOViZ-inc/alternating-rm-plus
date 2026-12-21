@@ -85,7 +85,7 @@ theorem normalCase (a b : ℝ) (ha : 0 < a) (ha' : a < 1) (hb : 0 < b) (hb' : b 
     need(run.returncode==0 and not re.search('warning:|error:|sorryAx',run.stdout) and
        all("'"+nm+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in run.stdout
        for nm in ('allGames','sameGame','constants','normalCase')),run.stdout[:1050])
-    print('PASS: all real games, exponent 5/7, both explicit weights')
+    print('PASS: all real 2 x 2 games, exponent 5/7, both explicit weights')
     print('PASS: one rational game per epsilon for both weights, divergence to infinity')
     print('PASS: explicit matrix, exponent 3/4, common C > 0 and exact ratio 2/5')
     print('PASS: explicit normal hypotheses, exponents and factors, no additional analytic hypotheses')
@@ -127,8 +127,9 @@ theorem checkCfr :
     need(run.returncode==0 and not re.search('warning:|error:|sorryAx',run.stdout) and
        all("'"+nm+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in run.stdout
        for nm in ('checkEven','checkRegion','checkDegenerate','checkCfr')),run.stdout[:1050])
-    print('PASS: cardinality 2m, rational payoffs, unique full support, one game for both weights')
-    print('PASS: nonempty open matrix set, eventual exact equilibrium and linear O(T^-2) outside the strict interior case')
+    print('PASS: cardinality 2m, rational payoffs, unique fully mixed equilibrium, one game for both weights')
+    print('PASS: checkRegion verifies openness and nonemptiness of Two.region')
+    print('PASS: checkDegenerate verifies eventual zero last gap and a linear-average O(T^-2) bound when Two.Interior fails')
     print('PASS: blind CFR+, row and column shifts, arbitrary fixed delay and explicit coefficient')
     run=check(extra.replace(' = 2*m)',' = 2*m+1)'))
     need(run.returncode!=0 and 'type mismatch' in run.stdout and 'Two.evenLower' in run.stdout
@@ -140,7 +141,7 @@ theorem checkCfr :
        all("'"+nm+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in run.stdout
        for nm in ('checkDimensions','checkSingle','checkThree','checkColumn')),run.stdout[:1250])
     print('PASS: theorem 4, cardinality n >= 3, fully mixed unique saddle and both weights on a single rational matrix')
-    print('PASS: one-versus-many construction for every n >= 2; explicit uniform and linear weights')
+    print('PASS: checkSingle verifies existence for n >= 2 with both explicit weights on one matrix; its type does not specify the block construction')
     print('PASS: specialization to dimension three')
     print('PASS: column convergence and positive coefficient with multiplicity m, no entrance or convergence hypothesis')
     for label,old,new,proof in [
