@@ -1,0 +1,7 @@
+c3 535387645842 535387645843 units 1e-12
+R lower factor squared 163848986080 163848986081 units 1e-12
+mean V upper, N=512 664394384608 664394384609 units 1e-12
+mean V upper, N=2048 663784280100 663784280101 units 1e-12
+uniform lower 77337142857 77337142858 units 1e-12
+linear lower 1154285668 1154285669 units 1e-12
+PASS lower bounds for both pre-update averages for every integer T>=25000000

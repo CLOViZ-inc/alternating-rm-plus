@@ -1,0 +1,93 @@
+Darwin arm64
+Apple clang version 21.0.0 (clang-2100.5.3.3)
+sizeof(long double) = 8
+Python 3.15.3
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+v5 sh reproduce.sh, cmp trajectories and three.csv OK
+0.20000 0.30000 max_abs_TG_difference_vs_rounded_csv 4.8294E-10
+0.25000 0.25000 max_abs_TG_difference_vs_rounded_csv 4.9703E-10
+0.35000 0.65000 max_abs_TG_difference_vs_rounded_csv 4.2878E-10
+0.50000 0.25000 max_abs_TG_difference_vs_rounded_csv 4.9269E-10
+0.50000 0.50000 max_abs_TG_difference_vs_rounded_csv 0.0000E+4
+projection checks, active cuts: 8484 3420
+near resonance 288 max |exact residual|, scaled quartic and log residuals: 1.2387E-100 4.2748E+6 5.3762E+6
+unbalanced 288 max |exact residual|, scaled quartic and log residuals: 2.3301E-94 4.9903E-3 3.5380E-3
+large 288 max |exact residual|, scaled quartic and log residuals: 6.1990E-95 5.3382E-1 3.6870E-1
+medium 288 max |exact residual|, scaled quartic and log residuals: 5.0396E-99 5.5017E-1 3.7185E-1
+witness exponents: [-0.5759519647967102, -1.0808441146361976, -0.5734580941069355]
+2x2: 625 integer matrices, exact inequalities: 16250
+3x2 and 3x3: 576 binary matrices, exact inequalities: 12096
+base length 100 checks 567 clipped 222 max absolute energy error 5.580E-82 max positive rescaled upper residual 68.4078
+base length 100000 checks 567 clipped 225 max absolute energy error 6.088E-79 max positive rescaled upper residual 68.4944
+base length 1000000000 checks 567 clipped 225 max absolute energy error 5.964E-75 max positive rescaled upper residual 68.4945
+round 3, raw/actual x -1/7 0 true increment minus invalid extension 0.0158063482048835915787949325482661729963736676915569464859319845260083503596
+0,10000000,25.4413434776,0.2830493899,0.2831858407,1.6194730563,1.1768476237,1
+1,10000000,33.1775093005,0.2854551709,0.2856775557,0.7424492020,0.8249515552,1
+2,10000000,53.1408697307,0.2844082191,0.0000000000,7.0680342674,2.6376541584,6
+3,10000000,56.8688021292,0.2849245473,0.0000000000,7.6825965887,4.2713884121,7
+4,10000000,64.4711971025,0.2851282637,0.0000000000,8.6045087608,4.4614012374,1
+symmetric full matrix runs: 15; exact steps: 90 interior one-player identities: 150
+'AltRM.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.posPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.clip_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.prob_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.homological' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.taylor_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.cancel3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.cross4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.fixed_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.energy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.cubic_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AltRM.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.bounded_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.beta_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.rational_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.powInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.shifted_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.positive_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.all_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.sharp_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.dotOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.matrixShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.shift_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.bounded_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.group_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.group_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRM.group_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.logEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.positive_from_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.preBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.fixedBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.tangentStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.uniqueTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.ratioUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.clipSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.thirdClip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.boundedCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.endpointFromLength' depends on axioms: [propext, Classical.choice, Quot.sound]

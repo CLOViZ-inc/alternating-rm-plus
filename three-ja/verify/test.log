@@ -1,0 +1,62 @@
+false stdout invalid-control-blocked 1 success marker
+false stderr invalid-control-blocked 1 success marker
+pass stdout invalid-control-blocked 1 success marker
+pass stderr invalid-control-blocked 1 success marker
+unrelated invalid-control-blocked 1 cause
+unrelated marker invalid-control-blocked 1 success marker
+wrong status invalid-control-blocked 2 status
+unexpected success invalid-control-blocked 0 status
+abort wrong cause invalid-control-blocked -6 cause
+abort after stdout invalid-control-blocked -6 success marker
+abort after stderr invalid-control-blocked -6 success marker
+opt:bounds.py rejected 1 optimization disables checks
+opt:gaps.py rejected 1 optimization disables checks
+opt:diagnostic.py rejected 1 optimization disables checks
+opt:verdict.py rejected 1 optimization disables checks
+opt:test.py rejected 1 optimization disables checks
+opt:prefix/src/guards.py rejected 1 proof checks require Python without optimization
+opt:finite/entry.py rejected 1 proof checks require Python without optimization
+opt:finite/constants.py rejected 1 proof checks require Python without optimization
+opt:run.sh rejected 64 optimization disables checks
+opt:all.sh rejected 64 optimization disables checks
+opt:prefix/run.sh rejected 64 optimization disables checks
+opt:finite/run.sh rejected 64 optimization disables checks
+opt:limit/run.sh rejected 64 optimization disables checks
+proof.cpp-DNDEBUG rejected 1 assertions required
+proof.cpp-ffast-math rejected 1 fast math forbidden
+tube.cpp-DNDEBUG rejected 1 assertions required
+tube.cpp-ffast-math rejected 1 fast math forbidden
+nominal confirmed 0 verified 4 sides and 1 transverse inequality including metric motion
+oracle:missing rejected -6 s==std::to_string(v)
+oracle:duplicate rejected -6 s==std::to_string(v)
+oracle:wrong index rejected -6 s==std::to_string(v)
+oracle:extra token rejected -6 stream.eof()&&!stream.bad()
+oracle:line split rejected -6 s==std::to_string(v)
+oracle:nan rejected -6 s.rfind("0x",0)
+oracle:blank rejected -6 f.peek()==EOF
+oracle:short rejected -6 bool(std::getline(f,s))
+chart:missing rejected -6 s==std::to_string(v)
+chart:duplicate rejected -6 s==std::to_string(v)
+chart:wrong index rejected -6 s==std::to_string(v)
+chart:extra token rejected -6 stream.eof()&&!stream.bad()
+chart:line split rejected -6 s==std::to_string(v)
+chart:nan rejected -6 s.rfind("0x",0)
+chart:blank rejected -6 f.peek()==EOF
+chart:short rejected -6 bool(std::getline(f,s))
+radius 0x0p0 rejected -6 rem[k]>0
+radius -0x1p-28 rejected -6 rem[k]>0
+radius 0x1p-18 rejected -6 rem[i]<cap[i]
+build missing face confirmed 0 
+wrong missing face rejected -6 checked==4&&faceMask==3
+build duplicate face confirmed 0 
+wrong duplicate face rejected -6 checked==4&&faceMask==3
+build energy confirmed 0 
+wrong energy rejected -6 total.high() < -2.e-12
+build slow edge confirmed 0 
+wrong slow edge rejected -6 eJ.low()>3.0e-9
+build normalization confirmed 0 
+wrong normalization rejected -6 Rh.high()<-.000031
+discrete rejected 1 assert err<f(1e-9) and end<f(1e-11)
+motion rejected 1 assert cost<f(3e-13)
+switch rejected 1 assert init<rad**2/2*f(.994)
+PASS 61 checks, including 11 tests of the verdict function

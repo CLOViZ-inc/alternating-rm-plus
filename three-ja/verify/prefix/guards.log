@@ -1,0 +1,6 @@
+loss/h^2 <= 1307547041e-12 whole turn J,c variation <= 211950000e-12 1215000000e-12
+low,high attenuation/h <= 48924066144e-12 33770365035e-12 high forcing/h <= 2798192978e-12
+high amplitude floor 493/1250000 cubic endpoint normalized length variation <= 22570980e-12
+J coarse/h^2 <= 1524064295541e-12 needed 13/100000 ratio <= 11723571504159235e-12
+c coarse/h^2 <= 7221061844190e-12 needed 27/50000 ratio <= 13372336748499021e-12
+validated guards, slope, first exit and transport

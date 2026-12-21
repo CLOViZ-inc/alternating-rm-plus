@@ -1,0 +1,6 @@
+exit.py 1 optimization disabled
+./exit -6 cin>>l>>h
+exit.py 1 assert not pool
+exit.py 1 KeyError: (0, 0, 0)
+exit.py 1 pool.remove((i,j,k));assert len(b)==9
+PASS 5 limit controls

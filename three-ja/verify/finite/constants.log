@@ -1,0 +1,4 @@
+entry energy <= 16791237/2000000000000000 radius squared > 2.24e-8
+guaranteed additional steps >= 44182632
+sum V_t / (T R_{T+1}) < 6643943847e-10
+PASS finite interval only: 25000000 <= T <= 45000000; sqrt(T) gap > .077 uniform and .00115 linear

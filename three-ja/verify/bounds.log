@@ -1,0 +1,14 @@
+complex continuation < 18274 e-14
+local defect / h^2 < 28074056 e-14
+interpolated error / tau^4 < 295012 e-16
+da / tau^4 < 462867809 e-16
+db / tau^4 < 510529988 e-16
+hr / tau^4 < 1000639 e-16
+z0 / tau^4 < 1690330 e-16
+z1 / tau^4 < 946181 e-16
+Hardy tail factor < 41184074079233 e-14
+D0 error < 7273039 e-16
+D1 error < 6463773 e-16
+moving energy / tau^4 < 309470 e-18
+entry energy < 2265869 e-14
+Checked scalar inequalities through the switching section, all edges and variable turn lengths.

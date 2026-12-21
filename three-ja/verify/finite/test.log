@@ -1,0 +1,16 @@
+entry 0 PASS
+opt:entry 1 proof checks require Python without optimization
+constants 0 PASS
+opt:constants 1 proof checks require Python without optimization
+swap 1 assert all(l<=u for l,u in a)
+dup 1 assert [v[0] for v in q]==list(ids)
+fake 1 assert F('.01348')<h[0]<=h[1]<F('.0135')
+extra 1 assert all(len(v)==n+1 for v in q)
+false bound 1 assert s<q(.60)
+ndebug 1 assertions required
+fast 1 fast math forbidden
+build energy.hpp 0 
+energy.hpp -6 dm.high() < -1.e-11
+build sides.hpp 0 
+sides.hpp -6 facesChecked==112
+PASS 15 finite controls

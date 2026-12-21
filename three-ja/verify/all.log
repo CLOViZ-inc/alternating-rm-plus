@@ -1,0 +1,5 @@
+checked
+verified prefix through state 1000001 and both crossings
+PASS finite capture and gaps only
+PASS tail only: 50 slabs, 462 terms, 56 chart rows, entry, 4 sides, transverse energy, positive steps down to 0
+PASS numerical certificates: zero start, finite transport and shrinking region; see note.md for the analytic implications.

@@ -1,0 +1,3 @@
+tau 6.232694200308801 u,v -0.032045610408690035 -0.00018153700809273002
+E - rho^2 initial -8.999660108204914e-17 returned 1.6822228784783932e-15 absolute interpolation of endpoint <=4e-20
+PASS limit map escapes interior point
